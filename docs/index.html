@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Python search index for telecom assets, incidents, and network links.">
+    <title>ECO Telecom Search Index</title>
+    <style>
+      :root { color-scheme: light dark; font: 16px/1.6 system-ui, sans-serif; }
+      body { max-width: 860px; margin: 3rem auto; padding: 0 1.25rem; }
+      h1 { line-height: 1.2; }
+      code, pre { font-family: ui-monospace, monospace; }
+      pre { overflow-x: auto; padding: 1rem; border-radius: .5rem; background: color-mix(in srgb, CanvasText 8%, Canvas); }
+      a { color: #1676d2; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>ECO Telecom Search Index</h1>
+      <p>Ranked, local search across telecommunications network assets, incidents, and links.</p>
+      <h2>Quick start</h2>
+      <pre><code>pip install -e .
+eco-telecom-search-index --database network.sqlite3 "North Exchange"</code></pre>
+      <p>Index records with the Python API, then search with field-weighted ranking,
+        phrase matching, and optional record-type filters. SQLite stores the typed
+        records and FTS5 index.</p>
+      <p><a href="architecture.md">Architecture</a> ·
+        <a href="https://github.com/simoouahbiGHALINOA/eco-telecom-search-index">Source repository</a> ·
+        <a href="chat.html">Community chat</a></p>
+    </main>
+  </body>
+</html>

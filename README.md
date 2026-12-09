@@ -1,35 +1,64 @@
-# eco-telecom-search-index
+# ECO Telecom Search Index
 
-A local inverted-index search engine with ranking, indexing, and exact-match verification.
+A Python 3.11+ library and CLI for indexing and searching telecommunications
+network assets, service incidents, and links. Records are stored in SQLite and
+searched with FTS5 using deterministic, field-weighted ranking.
 
-## Domain
-
-This repository implements telecommunications operations behavior around circuits and service-event records.
-
-## Run
+## Install
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python -m pip install -e '.[dev]'
-.venv\Scripts\python -m eco_telecom_search_index
+.venv\Scripts\python -m pip install -e ".[dev]"
 ```
 
-## Architecture
+## Index and search
 
-- SQLite persistence
-- Explicit domain validation
-- Deterministic integrity or ranking logic
-- CLI entry point
-- Unit tests
-- GitHub Actions CI
+```python
+from eco_telecom_search_index import TelecomSearchIndex
 
-## Tests
+index = TelecomSearchIndex("network.sqlite3")
+index.index_asset(
+    asset_id="router-01",
+    name="North Exchange Router",
+    asset_type="router",
+    location="North exchange",
+    manufacturer="Acme",
+    tags=["core", "metro"],
+)
+index.index_incident(
+    incident_id="incident-100",
+    title="Packet loss at North Exchange",
+    description="Intermittent congestion on the primary route",
+    severity="critical",
+    status="investigating",
+    asset_ids=["router-01"],
+)
+for result in index.search("North Exchange packet loss"):
+    print(result.entity_type, result.entity_id, result.score, result.title)
+```
+
+Assets, incidents, and links have separate validated SQLite tables. Re-indexing
+an ID updates the record and its FTS document in one transaction. Incidents
+must refer to indexed assets; links must connect two different indexed assets.
+Search accepts optional `entity_type` and a result `limit`.
+
+The CLI searches an existing database:
 
 ```powershell
-.venv\Scripts\python -m unittest discover -s tests -v
-ruff check .
+eco-telecom-search-index --database network.sqlite3 "North Exchange" --type asset
 ```
 
-## Scope
+## Development checks
 
-The local service is complete for offline use. External integrations, distributed coordination, and production hosting are deliberately out of scope.
+```powershell
+ruff check .
+python -m unittest discover -s tests -v
+python -m compileall -q src tests
+python -m build
+```
+
+## Architecture and hosted docs
+
+See [`docs/architecture.md`](docs/architecture.md) for indexing and ranking
+details. The project documentation is published from `docs/` through GitHub
+Pages.
