@@ -1,17 +1,30 @@
-# Architecture
+# Architecture: Telecom Search Index
 
-## Purpose
+## Components
 
-A local inverted-index search engine with ranking, indexing, and exact-match verification.
+- `TelecomSearchIndex` owns the SQLite schema and indexing/search API.
+- `assets`, `incidents`, and `links` hold typed operational records.
+- `documents` stores normalized searchable text. SQLite triggers keep the
+  external-content FTS5 index synchronized with each document insert, update,
+  or delete.
+- `SearchResult` is the immutable public representation returned to callers.
 
-## Domain
+## Data flow and constraints
 
-The service is scoped to telecommunications operations circuits and service-event records.
+Indexing validates identifiers and required text before writing. Incident
+asset references must exist. A link must reference two distinct, indexed
+assets and have a finite positive capacity. Each upsert writes its typed row
+and search document in the same SQLite transaction. SQLite foreign keys are
+enabled on every connection.
 
-## Persistence
+FTS5 retrieves candidates from titles, descriptive text, and tags. Ranking
+rewards title matches most, then descriptive text and tags, adds query-term
+coverage and phrase boosts, and uses FTS relevance as a secondary signal.
+Final tie-breaking by record type and ID makes result order reproducible.
 
-Records use SQLite and immutable digest-linked event rows. Verification recomputes every digest in sequence order.
+## Operational boundaries
 
-## Boundaries
-
-External systems, identity providers, distributed transactions, and cloud hosting are intentionally not included.
+The database is local and can be copied or backed up using SQLite tools. The
+package does not discover network topology, synchronize external systems, or
+provide an HTTP service. Applications own ingestion cadence, authorization,
+and backup policy.
