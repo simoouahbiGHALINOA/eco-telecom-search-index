@@ -1,64 +1,55 @@
-# ECO Telecom Search Index
+<div align="center">
 
-A Python 3.11+ library and CLI for indexing and searching telecommunications
-network assets, service incidents, and links. Records are stored in SQLite and
-searched with FTS5 using deterministic, field-weighted ranking.
+# eco-telecom-search-index
 
-## Install
+**ECO-SYS | Telecom Search Index**
 
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -e ".[dev]"
-```
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/simoouahbiGHALINOA/eco-telecom-search-index/blob/main/LICENSE)
+[![Technology: Python](https://img.shields.io/badge/Technology-Python-informational.svg)](https://github.com/simoouahbiGHALINOA/eco-telecom-search-index)
 
-## Index and search
+</div>
 
-```python
-from eco_telecom_search_index import TelecomSearchIndex
+---
 
-index = TelecomSearchIndex("network.sqlite3")
-index.index_asset(
-    asset_id="router-01",
-    name="North Exchange Router",
-    asset_type="router",
-    location="North exchange",
-    manufacturer="Acme",
-    tags=["core", "metro"],
-)
-index.index_incident(
-    incident_id="incident-100",
-    title="Packet loss at North Exchange",
-    description="Intermittent congestion on the primary route",
-    severity="critical",
-    status="investigating",
-    asset_ids=["router-01"],
-)
-for result in index.search("North Exchange packet loss"):
-    print(result.entity_type, result.entity_id, result.score, result.title)
-```
+## Overview
 
-Assets, incidents, and links have separate validated SQLite tables. Re-indexing
-an ID updates the record and its FTS document in one transaction. Incidents
-must refer to indexed assets; links must connect two different indexed assets.
-Search accepts optional `entity_type` and a result `limit`.
+**eco-telecom-search-index** is the ECO-SYS project for search indexing and retrieval. It is maintained as
+an independent repository, with its own source, project identity, and release
+history. This README describes this repository specifically; it does not
+replace its project or claim features that are not implemented here.
 
-The CLI searches an existing database:
+## Project layout
+
+- src/ - application or library source.
+- public/ - static assets, when used by this project.
+- .github/workflows/ - repository automation and CI.
+- LICENSE - the license terms applying to this repository.
+
+## Development
+
+The primary implementation technology is **Python**.
 
 ```powershell
-eco-telecom-search-index --database network.sqlite3 "North Exchange" --type asset
+python -m pytest
 ```
 
-## Development checks
+Run the project-specific CI workflow before publishing changes. Add required
+credentials only through the host's secret manager; do not commit secrets.
 
-```powershell
-ruff check .
-python -m unittest discover -s tests -v
-python -m compileall -q src tests
-python -m build
-```
+## ECO-SYS integration
 
-## Architecture and hosted docs
+This project is maintained as part of the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem).
 
-See [`docs/architecture.md`](docs/architecture.md) for indexing and ranking
-details. The project documentation is published from `docs/` through GitHub
-Pages.
+## License
+
+This repository's license is documented in [MIT](https://github.com/simoouahbiGHALINOA/eco-telecom-search-index/blob/main/LICENSE).
+See the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem)
+for related projects and shared tooling.
+
+---
+
+<div align="center">
+
+[Repository](https://github.com/simoouahbiGHALINOA/eco-telecom-search-index) | [README](https://github.com/simoouahbiGHALINOA/eco-telecom-search-index#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-telecom-search-index/blob/main/LICENSE)
+
+</div>
