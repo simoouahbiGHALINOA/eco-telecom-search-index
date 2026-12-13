@@ -55,13 +55,13 @@ for related projects and shared tooling.
 </div>
 
 <!-- ECO-SYS PROFILE START -->
-## 🌊 🚢 🔎 📚 🧰 🥐 🐧 Telecom Search Index
+## 🌊 Telecom Search Index
 
-**About:** Ranked Python full-text search across telecom network assets, incidents, and links, backed by SQLite FTS5.
+**About 🚢:** Ranked Python full-text search across telecom network assets, incidents, 🔎 and links, backed by SQLite FTS5. | ECO-SYS
 
-🔗 **Website:** [https://simoouahbighalinoa.github.io/eco-telecom-search-index/](https://simoouahbighalinoa.github.io/eco-telecom-search-index/)
+📚 **Website:** [https://simoouahbighalinoa.github.io/eco-telecom-search-index/](https://simoouahbighalinoa.github.io/eco-telecom-search-index/)
 
-💻 **Contribute:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests.
+**Contribute 🧰:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests. 🥐
 
-✨ **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+🐧 **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
 <!-- ECO-SYS PROFILE END -->
