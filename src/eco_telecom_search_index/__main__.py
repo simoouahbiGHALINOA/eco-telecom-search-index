@@ -1,8 +1,8 @@
 """Command-line search for the persistent telecommunications index."""
 
 import argparse
-from dataclasses import asdict
 import json
+from dataclasses import asdict
 
 from . import TelecomSearchIndex
 

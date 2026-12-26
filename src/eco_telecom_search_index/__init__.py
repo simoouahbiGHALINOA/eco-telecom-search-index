@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from contextlib import contextmanager
-from dataclasses import dataclass
 import json
 import math
 import re
 import sqlite3
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterator, Sequence
 
 _TOKEN = re.compile(r"[^\W_]+", re.UNICODE)
 _ENTITY_TYPES = frozenset({"asset", "incident", "link"})
